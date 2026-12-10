@@ -1,0 +1,13 @@
+/* The résumé section. Its "Now" and "Before" rows come from data/experience.ts. */
+export const resume = {
+  title: "My résumé", intro: "The short version: experience, education and tools, on one page.",
+  pitch: "Software engineer working across Go backends, AI tools and web apps.",
+  pdf: "/resume.pdf", preview: "/resume-preview.jpg", // preview: page 1 of the PDF as an image; redo it when the PDF changes
+  meta: "PDF · 1 page · India",
+  education: [{ title: "B.Tech, Computer Science and Engineering", detail: "IIIT Bhagalpur, CGPA 8.68.", when: "Graduating Jun 2027" }],
+  more: [
+    { label: "Certified", title: "ServiceNow CAD and CSA", detail: "Certified Application Developer and Certified System Administrator." },
+    { label: "Open source", title: "FlowiseAI", detail: "Merged a pull request improving dark-mode UI consistency." },
+  ],
+  tools: ["Go", "gRPC", "Django", "PostgreSQL", "Redis", "GCP Pub/Sub", "Docker", "Next.js", "Flutter", "TypeScript"],
+};
