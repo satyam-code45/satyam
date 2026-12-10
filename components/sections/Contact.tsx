@@ -1,12 +1,17 @@
 "use client";
 import { useState } from "react";
 import { profile } from "@/data/profile";
+import { gmail, mailto } from "@/lib/mail";
 
 /* a dark headline card and a terminal that drafts the email; the company typed goes into the subject */
 export default function Contact() {
   const c = profile.contact;
   const [company, setCompany] = useState(""), [copied, setCopied] = useState("copy address");
-  const href = `mailto:${profile.email}?subject=${encodeURIComponent(c.subject + (company.trim() || c.subjectFallback))}&body=${encodeURIComponent(c.body.join(" "))}`;
+  const who = company.trim();
+  const subject = c.subject + (who || c.subjectFallback);
+  const lines = who ? [`Hi Satyam, I'm writing from ${who}.`, "We saw your work and would like to talk about a role."] : c.body;
+  const body = lines.join(" ") + "\n\n";
+  const href = gmail(subject, body);
   const copy = async () => {
     try { await navigator.clipboard.writeText(profile.email); setCopied("copied"); } catch { setCopied(profile.email); }
     setTimeout(() => setCopied("copy address"), 1800);
@@ -29,10 +34,10 @@ export default function Contact() {
             <div className="line">to: <span className="ok">{profile.email}</span></div>
             <label className="line ct-sub">subject: {c.subject}<input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="your company" maxLength={40} autoComplete="organization" spellCheck={false} /></label>
             <div className="line ct-rule" />
-            {c.body.map((l) => <div className="line" key={l}>{l}</div>)}
+            {lines.map((l, i) => <div className="line" key={i}>{l}</div>)}
             <div className="line ct-rule" />
             {c.facts.map(([k, v]) => <div className="line" key={k}>[ OK ] {k} {".".repeat(Math.max(3, 14 - k.length))} <span className="ok">{v}</span></div>)}
-            <div className="line ct-acts"><a className="pill-btn orange" href={href} target="_blank" rel="noopener">Send it <span aria-hidden="true">↗</span></a><button className="ct-copy" type="button" onClick={copy}>{copied}</button></div>
+            <div className="line ct-acts"><a className="pill-btn orange" href={href} target="_blank" rel="noopener">Send it <span aria-hidden="true">↗</span></a><button className="ct-copy" type="button" onClick={copy}>{copied}</button><a className="ct-copy" href={mailto(subject, body)}>other mail app</a></div>
           </div>
         </div>
       </div>

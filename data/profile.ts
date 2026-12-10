@@ -2,7 +2,7 @@
 export const profile = {
   name: "Satyam",
   email: "satyam45.dev@gmail.com",
-  available: "Open to SDE roles from June 2027",
+  available: "Open to SDE roles",
   location: "Based in India, working remote",
   links: {
     GitHub: "https://github.com/satyam-code45",
@@ -26,7 +26,7 @@ export const profile = {
     headline: { before: "Hi, I'm Satyam. I build ", accent: "backend services", after: ", AI tools and the web apps around them." },
     ticks: ["Go and gRPC services on GCP", "AI agents and RAG apps", "Full-stack apps in Next.js"],
     cardLine: "Software Developer Intern at Travafa · B.Tech CSE, IIIT Bhagalpur",
-    availTag: "OPEN TO SDE ROLES · FROM JUNE 2027",
+    availTag: "OPEN TO SDE ROLES",
   },
 
   statement: {
@@ -44,6 +44,6 @@ export const profile = {
     headline: "Your next project starts with ", accent: "one short email.",
     subject: "Role at ", subjectFallback: "our team",
     body: ["Hi Satyam, we saw your work", "and would like to talk about a role."],
-    facts: [["roles", "SDE, 6-month internship"], ["from", "June 2027"], ["where", "India, remote"]] as [string, string][],
+    facts: [["roles", "SDE, 6-month internship"], ["where", "India, remote"]] as [string, string][],
   },
 };
