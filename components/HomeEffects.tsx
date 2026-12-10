@@ -1,0 +1,81 @@
+"use client";
+import { useEffect } from "react";
+import { profile } from "@/data/profile";
+
+const BOOT = profile.boot.lines;
+
+
+/* homepage behaviour on the server-rendered markup: boot screen, scroll-lit statement,
+   terminals that type in, stacking project cards, count-up numbers */
+export default function HomeEffects() {
+  useEffect(() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const off: (() => void)[] = [];
+    const on = (t: EventTarget, ev: string, fn: EventListener, o?: AddEventListenerOptions) => { t.addEventListener(ev, fn, o); off.push(() => t.removeEventListener(ev, fn)); };
+    const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector(s) as T;
+
+    /* boot, once per session */
+    const boot = $("#boot"), log = $("#log"), bar = $("#bar");
+    let entered = false;
+    const enter = () => { if (entered) return; entered = true; boot.classList.add("gone"); try { sessionStorage.setItem("booted", "1"); } catch {} };
+    let seen = false; try { seen = sessionStorage.getItem("booted") === "1"; } catch {}
+    if (seen) enter();
+    else {
+      const timers = BOOT.map(([k, v], i) => setTimeout(() => {
+        const d = document.createElement("div");
+        d.textContent = `[ OK ] ${k} ${".".repeat(Math.max(3, 30 - k.length))} `;
+        const b = document.createElement("b"); b.textContent = v; d.appendChild(b); log.appendChild(d);
+        bar.style.width = ((i + 1) / BOOT.length) * 100 + "%";
+        if (i === BOOT.length - 1) timers.push(setTimeout(enter, 1800));
+      }, reduce ? 0 : 600 + i * 550));
+      off.push(() => timers.forEach(clearTimeout));
+      on(window, "keydown", enter); on(boot, "click", enter);
+    }
+
+    /* statement lights word by word as it scrolls up */
+    const stmt = $("#stmt"), words = [...stmt.querySelectorAll(".w")];
+    const light = () => {
+      const r = stmt.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      const n = reduce ? words.length : Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle("on", i < n));
+    };
+    on(window, "scroll", light, { passive: true }); light();
+
+    /* terminals type in when they come on screen */
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll<HTMLElement>(".line").forEach((l, i) => (l.style.transitionDelay = (reduce ? 0 : i * 140) + "ms"));
+      e.target.classList.add("play"); io.unobserve(e.target);
+    }), { threshold: 0.35 });
+    document.querySelectorAll("[data-play]").forEach((t) => io.observe(t));
+    off.push(() => io.disconnect());
+
+    /* stacking cards: as the next card rises from the bottom to 96px, this one shrinks to .93 and dims to .55 */
+    const wkc = [...document.querySelectorAll<HTMLElement>(".wkc")];
+    const stack = () => {
+      const live = innerWidth > 1000 && !reduce, vh = innerHeight;
+      wkc.forEach((c, i) => {
+        const inner = c.firstElementChild as HTMLElement, dim = inner.querySelector<HTMLElement>(".dim")!, next = wkc[i + 1];
+        const p = live && next ? Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / (vh - 96))) : 0;
+        inner.style.transform = p ? `scale(${1 - 0.07 * p})` : "";
+        dim.style.opacity = String(0.55 * p);
+      });
+    };
+    on(window, "scroll", stack, { passive: true }); on(window, "resize", stack); stack();
+
+    /* count up, expo out over 1.6s, when 12% into the screen */
+    const expo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+    const cio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; cio.unobserve(e.target);
+      const el = e.target as HTMLElement, to = parseFloat(el.dataset.count!.replace(/,/g, "")), t0 = performance.now();
+      const step = (now: number) => { const t = Math.min(1, (now - t0) / 1600); el.textContent = Math.round(to * expo(t)).toLocaleString("en-GB"); if (t < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { rootMargin: "0px 0px -12% 0px" });
+    if (!reduce) document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => { el.textContent = "0"; cio.observe(el); });
+    off.push(() => cio.disconnect());
+
+    return () => off.forEach((f) => f());
+  }, []);
+  return null;
+}
