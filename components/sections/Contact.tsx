@@ -1,0 +1,41 @@
+"use client";
+import { useState } from "react";
+import { profile } from "@/data/profile";
+
+/* a dark headline card and a terminal that drafts the email; the company typed goes into the subject */
+export default function Contact() {
+  const c = profile.contact;
+  const [company, setCompany] = useState(""), [copied, setCopied] = useState("copy address");
+  const href = `mailto:${profile.email}?subject=${encodeURIComponent(c.subject + (company.trim() || c.subjectFallback))}&body=${encodeURIComponent(c.body.join(" "))}`;
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(profile.email); setCopied("copied"); } catch { setCopied(profile.email); }
+    setTimeout(() => setCopied("copy address"), 1800);
+  };
+  return (
+    <section className="cta" id="contact">
+      <div className="wrap cta-grid">
+        <div className="cta-card">
+          <svg className="chev" aria-hidden="true"><defs><pattern id="zz" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 0h7v7h7v7h7v7h7v-7h7v-7h7v-7h7v-0" fill="none" strokeWidth="1.2" /></pattern></defs><rect width="100%" height="100%" fill="url(#zz)" /></svg>
+          <h2>{c.headline}<em>{c.accent}</em></h2>
+          <div className="cta-foot">
+            <a className="pill-btn orange" href={href}>Write to me <span aria-hidden="true">→</span></a>
+            <div className="cta-now mono"><b><i aria-hidden="true" />{profile.available}</b><span>{profile.email}</span></div>
+          </div>
+        </div>
+        <div className="term cta-term" data-play>
+          <div className="scan" />
+          <div className="term-in">
+            <div className="t-head"><span>NEW MESSAGE</span><span>draft</span></div>
+            <div className="line">to: <span className="ok">{profile.email}</span></div>
+            <label className="line ct-sub">subject: {c.subject}<input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="your company" maxLength={40} autoComplete="organization" spellCheck={false} /></label>
+            <div className="line ct-rule" />
+            {c.body.map((l) => <div className="line" key={l}>{l}</div>)}
+            <div className="line ct-rule" />
+            {c.facts.map(([k, v]) => <div className="line" key={k}>[ OK ] {k} {".".repeat(Math.max(3, 14 - k.length))} <span className="ok">{v}</span></div>)}
+            <div className="line ct-acts"><a className="pill-btn orange" href={href}>Send it <span aria-hidden="true">↗</span></a><button className="ct-copy" type="button" onClick={copy}>{copied}</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
