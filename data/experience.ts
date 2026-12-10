@@ -2,7 +2,7 @@
    current: true marks the role you hold now (green dot, "Now" row in the résumé).
    highlights (up to 3 big numbers) and work (bullet points) are optional. */
 export type Experience = {
-  company: string; role: string; dates: string; where: string; summary: string; stack: string[];
+  company: string; role: string; dates: string; where: string; summary: string; short?: string; stack: string[];
   current?: boolean; highlights?: { n: string; l: string }[]; work?: string[];
 };
 
@@ -10,6 +10,7 @@ export const experience: Experience[] = [
   {
     company: "Travafa", role: "Software Developer Intern", dates: "Oct 2025 – now", where: "Remote",
     summary: "Backend work for a travel platform. I audited how payments moved across three codebases, helped build the Go service that replaced them, and own the blog pipeline in Ignite.",
+    short: "Backend work for a travel platform: payments, a Go service and the blog pipeline in Ignite.",
     stack: ["Go", "gRPC", "Django", "Next.js", "Flutter", "GCP", "PostgreSQL", "Pub/Sub"],
     current: true,
     work: [
@@ -28,4 +29,4 @@ export const experience: Experience[] = [
   },
 ];
 
-export const experienceSection = { title: "Experience", intro: "Where I have worked, newest first." };
+export const experienceSection = { title: "Experience", intro: "Where I have worked, newest first.", more: "Full experience" };

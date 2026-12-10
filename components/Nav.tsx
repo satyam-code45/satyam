@@ -7,8 +7,10 @@ import { gmail } from "@/lib/mail";
 const LINKS = [["experience", "Experience"], ["projects", "Projects"], ["resume", "Résumé"], ["contact", "Contact"]];
 
 /* floating pill, always on top; marks the section on screen */
-export default function Nav({ home = "" }: { home?: string }) {
-  const [active, setActive] = useState(home ? "projects" : "");
+const PAGES: Record<string, string> = { projects: "/projects", experience: "/experience" };
+
+export default function Nav({ home = "", here = "projects" }: { home?: string; here?: string }) {
+  const [active, setActive] = useState(home ? here : "");
   useEffect(() => {
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: "-45% 0px -50% 0px" });
     if (!home) document.querySelectorAll("main section[id]").forEach((s) => io.observe(s));
@@ -21,7 +23,7 @@ export default function Nav({ home = "" }: { home?: string }) {
           <Link className="brand" href={home || "#top"}><i aria-hidden="true" />{profile.name}</Link>
           <nav aria-label="Main">
             {LINKS.map(([id, label]) => {
-              const href = home && id === "projects" ? "/projects" : `${home}#${id}`;
+              const href = home && PAGES[id] ? PAGES[id] : `${home}#${id}`;
               return <Link key={id} className={`h${active === id ? " on" : ""}`} href={href} aria-current={active === id ? "location" : undefined}>{label}</Link>;
             })}
             <a className="pill-btn" href={gmail()} target="_blank" rel="noopener">Email me <span aria-hidden="true">→</span></a>

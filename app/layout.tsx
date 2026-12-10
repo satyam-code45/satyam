@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={[anton, sans, mono, vt, inter].map((f) => f.variable).join(" ")}>
+    <html data-scroll-behavior="smooth" lang="en" suppressHydrationWarning className={[anton, sans, mono, vt, inter].map((f) => f.variable).join(" ")}>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );
