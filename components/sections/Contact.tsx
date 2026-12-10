@@ -18,7 +18,7 @@ export default function Contact() {
           <svg className="chev" aria-hidden="true"><defs><pattern id="zz" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 0h7v7h7v7h7v7h7v-7h7v-7h7v-7h7v-0" fill="none" strokeWidth="1.2" /></pattern></defs><rect width="100%" height="100%" fill="url(#zz)" /></svg>
           <h2>{c.headline}<em>{c.accent}</em></h2>
           <div className="cta-foot">
-            <a className="pill-btn orange" href={href}>Write to me <span aria-hidden="true">→</span></a>
+            <a className="pill-btn orange" href={href} target="_blank" rel="noopener">Write to me <span aria-hidden="true">→</span></a>
             <div className="cta-now mono"><b><i aria-hidden="true" />{profile.available}</b><span>{profile.email}</span></div>
           </div>
         </div>
@@ -32,7 +32,7 @@ export default function Contact() {
             {c.body.map((l) => <div className="line" key={l}>{l}</div>)}
             <div className="line ct-rule" />
             {c.facts.map(([k, v]) => <div className="line" key={k}>[ OK ] {k} {".".repeat(Math.max(3, 14 - k.length))} <span className="ok">{v}</span></div>)}
-            <div className="line ct-acts"><a className="pill-btn orange" href={href}>Send it <span aria-hidden="true">↗</span></a><button className="ct-copy" type="button" onClick={copy}>{copied}</button></div>
+            <div className="line ct-acts"><a className="pill-btn orange" href={href} target="_blank" rel="noopener">Send it <span aria-hidden="true">↗</span></a><button className="ct-copy" type="button" onClick={copy}>{copied}</button></div>
           </div>
         </div>
       </div>

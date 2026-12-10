@@ -23,7 +23,7 @@ export default function Nav({ home = "" }: { home?: string }) {
               const href = home && id === "projects" ? "/projects" : `${home}#${id}`;
               return <Link key={id} className={`h${active === id ? " on" : ""}`} href={href} aria-current={active === id ? "location" : undefined}>{label}</Link>;
             })}
-            <a className="pill-btn" href={`mailto:${profile.email}`}>Email me <span aria-hidden="true">→</span></a>
+            <a className="pill-btn" href={`mailto:${profile.email}`} target="_blank" rel="noopener">Email me <span aria-hidden="true">→</span></a>
           </nav>
         </div>
       </div>

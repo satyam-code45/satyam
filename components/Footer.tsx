@@ -49,7 +49,7 @@ export default function Footer({ home = "" }: { home?: string }) {
         <div className="ft-hi">
           <div className="ft-mail">
             <span className="mono">Say hello</span>
-            <a className="ft-big" href={`mailto:${profile.email}`}>{profile.email}<span className="ft-ar" aria-hidden="true"><Arrow /><Arrow /></span></a>
+            <a className="ft-big" href={`mailto:${profile.email}`} target="_blank" rel="noopener">{profile.email}<span className="ft-ar" aria-hidden="true"><Arrow /><Arrow /></span></a>
           </div>
           <div className="ft-now"><p><i aria-hidden="true" />{profile.available}</p><p className="mono">{profile.location}</p></div>
         </div>
