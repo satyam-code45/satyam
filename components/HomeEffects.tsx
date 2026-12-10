@@ -32,15 +32,16 @@ export default function HomeEffects() {
       on(window, "keydown", enter); on(boot, "click", enter);
     }
 
-    /* statement lights word by word as it scrolls up */
-    const stmt = $("#stmt"), words = [...stmt.querySelectorAll(".w")];
+    /* statement: the track is taller than the screen, so the paragraph pins in full first,
+       then its words light over the middle 80% of the pinned scroll */
+    const track = $(".stmt-track"), words = [...document.querySelectorAll("#stmt .w")];
     const light = () => {
-      const r = stmt.getBoundingClientRect(), vh = innerHeight;
-      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      const r = track.getBoundingClientRect(), run = r.height - innerHeight;
+      const p = run > 0 ? Math.min(1, Math.max(0, (-r.top / run - 0.08) / 0.8)) : 1;
       const n = reduce ? words.length : Math.round(p * words.length);
       words.forEach((w, i) => w.classList.toggle("on", i < n));
     };
-    on(window, "scroll", light, { passive: true }); light();
+    on(window, "scroll", light, { passive: true }); on(window, "resize", light); light();
 
     /* terminals type in when they come on screen */
     const io = new IntersectionObserver((es) => es.forEach((e) => {

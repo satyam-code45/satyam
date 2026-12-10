@@ -77,9 +77,13 @@ a{color:inherit}
 .avail i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
 
 /* statement */
-.statement{padding:clamp(80px,12vw,160px) 0 64px}
+.statement{padding:0 0 64px}
+.stmt-track{height:260vh}
+.stmt-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding-top:72px}
+.stmt-pin .wrap{width:100%}
+@media (prefers-reduced-motion:reduce){.stmt-track{height:auto}.stmt-pin{position:static;height:auto;padding:clamp(80px,12vw,160px) 0 0}}
 .statement #stmt{margin:0;font:600 clamp(40px,6.4vw,96px)/1.02 var(--body);letter-spacing:-.045em;max-width:15ch}
-.statement .w{opacity:.16;transition:opacity .3s}
+.statement .w{opacity:.2;transition:opacity .3s}
 .statement .w.on{opacity:1}
 .statement .w.hot.on{color:var(--amber)}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px;list-style:none;padding:0}
@@ -181,6 +185,9 @@ a{color:inherit}
 .view-all a{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 8px 0 26px;border-radius:999px;background:var(--paper-ink);color:var(--cream);text-decoration:none;font-weight:600;font-size:18px;transition:transform .15s var(--ease)}
 .view-all a span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff}
 .view-all a:hover{transform:translateY(-2px)}
+.jmore{position:relative;justify-content:flex-start;margin-top:32px}
+.jmore a{background:var(--cream);color:var(--paper-ink);font-size:16px;min-height:48px;padding-left:22px}
+.jmore a span{width:34px;height:34px}
 /* all-projects page */
 .all{background:var(--cream);color:var(--paper-ink);min-height:100svh;padding:clamp(56px,8vw,112px) 0}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:20px}
@@ -196,6 +203,7 @@ a{color:inherit}
 .pcard .acts a{color:var(--paper-ink);font-weight:600;text-decoration:none}
 .pcard .acts a.src{font-weight:400}
 .back{display:inline-flex;gap:8px;margin-bottom:24px;color:#5a4c3d;text-decoration:none;font:13px var(--mono)}
+.exp .back{color:var(--muted)}.exp .back:hover{color:var(--text)}
 @media (prefers-reduced-motion:reduce){.pcard{opacity:1;transform:none}}
 
 /* experience: a timeline, one rich card per company */
