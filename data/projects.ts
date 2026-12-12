@@ -13,7 +13,7 @@ export const projects: Project[] = [
   { slug: "drawlet", name: "Drawlet", image: "/projects/drawlet.jpg", focus: "right top", featured: true, stack: "Next.js · WebSockets · Postgres · OpenAI",
     desc: "A shared whiteboard with an assistant that draws. Share a room code and sketch together live; ask for a system diagram and it lays one out for you to accept or tweak.",
     tags: ["Realtime", "Canvas engine", "AI diagrams"],
-    live: "https://drawlet.vercel.app/" },
+    live: "https://drawlet.vercel.app/", source: "https://github.com/satyam-code45/drawlet" },
   { slug: "nexusai", name: "NexusAI", image: "/projects/nexusai.jpg", featured: true, stack: "Next.js · LangGraph · Pinecone · MongoDB",
     desc: "Ask your papers, videos and web pages anything. A manager agent hands work to planner, retriever and research agents, with live co-editing.",
     tags: ["Multi-agent", "RAG", "Yjs"], stat: { n: "40", l: "API routes" },
