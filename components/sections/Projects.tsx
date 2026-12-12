@@ -24,10 +24,10 @@ export default function Projects() {
                   <ul className="chips">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
                   <div className="case-foot">
                     {p.stat ? <div><div className="big" data-count={p.stat.n}>{p.stat.n}</div><small>{p.stat.l}</small></div> : <div />}
-                    <div className="acts"><a className="src" href={p.source}>Source</a><a href={p.live}>Open it <span aria-hidden="true">↗</span></a></div>
+                    <div className="acts">{p.source && <a className="src" href={p.source}>Source</a>}<a href={p.live}>Open it <span aria-hidden="true">↗</span></a></div>
                   </div>
                 </div>
-                <a className="shot" href={p.live} tabIndex={-1}><img src={p.image} alt={`${p.name}, the live site`} loading="lazy" /></a>
+                <a className="shot" href={p.live} tabIndex={-1}><img src={p.image} style={{ objectPosition: p.focus }} alt={`${p.name}, the live site`} loading="lazy" /></a>
                 <i className="dim" aria-hidden="true" />
               </div>
             </article>

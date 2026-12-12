@@ -2,18 +2,18 @@
    image: path inside public/ (drop a screenshot, about 1600x960, in public/projects/ and write "/projects/<file>"). Any jpg/png/webp works. */
 export type Project = {
   slug: string; name: string; image: string; featured?: boolean; stack: string; desc: string; tags: string[];
-  stat?: { n: string; l: string }; live: string; source: string;
+  stat?: { n: string; l: string }; live: string; source?: string; focus?: string; // focus: CSS object-position when the frame crops the shot // no source = private repo
 };
 
 export const projects: Project[] = [
-  { slug: "cortex", name: "Cortex", image: "/projects/cortex.jpg", featured: true, stack: "Go · pgvector · River · Next.js",
+  { slug: "cortex", name: "Cortex", image: "/projects/cortex.jpg", focus: "right top", featured: true, stack: "Go · pgvector · River · Next.js",
     desc: "An agent that answers questions across Jira, Notion and Gmail with citations. One Go binary, one Postgres. Every write waits for a human.",
     tags: ["Agent loop", "RAG", "Evals"], stat: { n: "16", l: "tools, 7 gated behind approval" },
     live: "https://cortex-seven-flax.vercel.app/", source: "https://github.com/satyam-code45/cortex" },
-  { slug: "sketchblade", name: "SketchBlade", image: "/projects/sketchblade.jpg", featured: true, stack: "Next.js · WebSockets · Redis · Postgres",
-    desc: "A multiplayer whiteboard on a canvas engine I wrote from scratch. Every stroke is saved before it is broadcast, then fanned out through Redis.",
-    tags: ["Realtime", "Canvas engine", "AI diagrams"], stat: { n: "9", l: "drawing tools, no canvas library" },
-    live: "https://sketchblade-excalidraw-frontend.vercel.app/", source: "https://github.com/satyam-code45/sketchblade" },
+  { slug: "drawlet", name: "Drawlet", image: "/projects/drawlet.jpg", focus: "right top", featured: true, stack: "Next.js · WebSockets · Postgres · OpenAI",
+    desc: "A shared whiteboard with an assistant that draws. Share a room code and sketch together live; ask for a system diagram and it lays one out for you to accept or tweak.",
+    tags: ["Realtime", "Canvas engine", "AI diagrams"],
+    live: "https://drawlet.vercel.app/" },
   { slug: "nexusai", name: "NexusAI", image: "/projects/nexusai.jpg", featured: true, stack: "Next.js · LangGraph · Pinecone · MongoDB",
     desc: "Ask your papers, videos and web pages anything. A manager agent hands work to planner, retriever and research agents, with live co-editing.",
     tags: ["Multi-agent", "RAG", "Yjs"], stat: { n: "40", l: "API routes" },
