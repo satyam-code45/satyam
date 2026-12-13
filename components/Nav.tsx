@@ -26,6 +26,14 @@ export default function Nav({ home = "", here = "projects" }: { home?: string; h
               const href = home && PAGES[id] ? PAGES[id] : `${home}#${id}`;
               return <Link key={id} className={`h${active === id ? " on" : ""}`} href={href} aria-current={active === id ? "location" : undefined}>{label}</Link>;
             })}
+            <details className="menu">
+              <summary>Menu</summary>
+              <div onClick={(e) => e.currentTarget.parentElement?.removeAttribute("open")}>
+                {LINKS.map(([id, label]) => (
+                  <Link key={id} href={home && PAGES[id] ? PAGES[id] : `${home}#${id}`}>{label}</Link>
+                ))}
+              </div>
+            </details>
             <a className="pill-btn" href={gmail()} target="_blank" rel="noopener">Email me <span aria-hidden="true">→</span></a>
           </nav>
         </div>
