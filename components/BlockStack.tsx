@@ -45,10 +45,11 @@ export default function BlockStack() {
     addEventListener("pointermove", move, { passive: true });
     const vio = new IntersectionObserver(([e]) => (visible = e.isIntersecting)); vio.observe(cv);
     const size = () => {
-      const narrow = innerWidth <= 900, box = cv.parentElement!.getBoundingClientRect();
-      const W = narrow ? box.width : box.width * 0.62, H = narrow ? 340 : box.height;
+      // phone: its own row under the name; tablet: beside the name; desktop: the right of the hero
+      const phone = innerWidth <= 640, tablet = !phone && innerWidth <= 900, box = cv.parentElement!.getBoundingClientRect();
+      const W = phone ? box.width : box.width * (tablet ? 0.44 : 0.62), H = phone ? 220 : tablet ? 300 : box.height;
       R.setSize(W, H, false); cv.style.width = W + "px"; cv.style.height = H + "px";
-      cv.style.left = narrow ? "0" : box.width - W + "px"; cv.style.top = "0";
+      cv.style.left = phone ? "0" : box.width - W + "px"; cv.style.top = tablet ? "32px" : "0";
       cam.aspect = W / H; cam.updateProjectionMatrix();
     };
     size(); addEventListener("resize", size);

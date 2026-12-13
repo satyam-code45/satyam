@@ -158,7 +158,7 @@ a{color:inherit}
 .term-in,.canvas-demo svg{transition:transform 1.4s var(--ease)}
 .term:hover .term-in,.canvas-demo:hover svg{transform:scale(1.04)}
 .log h2 sup{font:400 18px var(--mono);letter-spacing:0;vertical-align:top;margin-left:6px}
-@media (max-width:1000px){.wkc{position:relative;top:auto;margin-bottom:14px}.case{height:auto;min-height:0}.case .term,.case .canvas-demo{min-height:380px}}
+@media (max-width:1000px){.wkc{margin-bottom:14px}.case{height:auto;min-height:0}.case .term,.case .canvas-demo{min-height:380px}}
 
 .exp{padding:clamp(72px,10vw,128px) 0}
 
@@ -346,4 +346,7 @@ a{color:inherit}
 .nav .menu div a{padding:12px 14px;border-radius:12px;color:var(--text)}
 .nav .menu div a:hover{background:rgba(255,240,208,.08)}
 @media (max-width:640px){.nav nav a.h{display:none}.nav .menu{display:block}.nav .pill-btn{margin-left:4px}}
-@media (max-width:900px){.stmt-track{height:170vh}.cta-card{min-height:0;gap:48px}}
+@media (max-width:900px){.cta-card{min-height:0;gap:48px}}
+/* small screens: the statement reads in place (no pin), the 3D stack stops taking its own tall row */
+@media (max-width:900px){.stmt-track{height:auto}.stmt-pin{position:static;height:auto;padding:72px 0 0}}
+@media (min-width:641px) and (max-width:900px){#gl{position:absolute}.hero-foot{margin-top:40px}}

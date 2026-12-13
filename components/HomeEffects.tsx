@@ -37,7 +37,9 @@ export default function HomeEffects() {
     const track = $(".stmt-track"), words = [...document.querySelectorAll("#stmt .w")];
     const light = () => {
       const r = track.getBoundingClientRect(), run = r.height - innerHeight;
-      const p = run > 0 ? Math.min(1, Math.max(0, (-r.top / run - 0.08) / 0.8)) : 1;
+      // pinned (desktop): progress through the pinned scroll; unpinned (small screens): as the paragraph crosses the screen
+      const p = run > 0 ? Math.min(1, Math.max(0, (-r.top / run - 0.08) / 0.8))
+        : Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.1)));
       const n = reduce ? words.length : Math.round(p * words.length);
       words.forEach((w, i) => w.classList.toggle("on", i < n));
     };
@@ -52,17 +54,26 @@ export default function HomeEffects() {
     document.querySelectorAll("[data-play]").forEach((t) => io.observe(t));
     off.push(() => io.disconnect());
 
-    /* stacking cards: as the next card rises from the bottom to 96px, this one shrinks to .93 and dims to .55 */
+    /* stacking cards: as the next card rises to its sticky top, this one shrinks to .93 and dims to .55.
+       A card taller than the screen sticks once its bottom is in view, so nothing on it is ever hidden. */
     const wkc = [...document.querySelectorAll<HTMLElement>(".wkc")];
+    const tops: number[] = [];
+    const place = () => wkc.forEach((c, i) => {
+      const gap = innerWidth > 640 ? 96 : 84;
+      tops[i] = Math.min(gap, innerHeight - c.offsetHeight - 16);
+      c.style.top = `${tops[i]}px`;
+    });
     const stack = () => {
-      const live = innerWidth > 1000 && !reduce, vh = innerHeight;
+      const vh = innerHeight;
       wkc.forEach((c, i) => {
         const inner = c.firstElementChild as HTMLElement, dim = inner.querySelector<HTMLElement>(".dim")!, next = wkc[i + 1];
-        const p = live && next ? Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / (vh - 96))) : 0;
+        const p = !reduce && next ? Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / (vh - tops[i + 1]))) : 0;
         inner.style.transform = p ? `scale(${1 - 0.07 * p})` : "";
         dim.style.opacity = String(0.55 * p);
       });
     };
+    const ro = new ResizeObserver(place); wkc.forEach((c) => ro.observe(c)); off.push(() => ro.disconnect());
+    on(window, "resize", place); place();
     on(window, "scroll", stack, { passive: true }); on(window, "resize", stack); stack();
 
     /* count up, expo out over 1.6s, when 12% into the screen */
