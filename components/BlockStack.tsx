@@ -47,12 +47,15 @@ export default function BlockStack() {
     const size = () => {
       // phone: its own row under the name; tablet: beside the name; desktop: the right of the hero
       const phone = innerWidth <= 640, tablet = !phone && innerWidth <= 900, box = cv.parentElement!.getBoundingClientRect();
-      const W = phone ? box.width : box.width * (tablet ? 0.44 : 0.62), H = phone ? 220 : tablet ? 300 : box.height;
+      const W = box.width * (phone ? 0.5 : tablet ? 0.44 : 0.62), H = phone ? 200 : tablet ? 300 : box.height;
       R.setSize(W, H, false); cv.style.width = W + "px"; cv.style.height = H + "px";
-      cv.style.left = phone ? "0" : box.width - W + "px"; cv.style.top = tablet ? "32px" : "0";
+      // phone: sits on the right end of "BUILDS", like the desktop overlap
+      const name = document.querySelector(".name")?.getBoundingClientRect();
+      cv.style.left = box.width - W + "px";
+      cv.style.top = phone && name ? name.bottom - box.top - H * 0.8 + "px" : tablet ? "32px" : "0";
       cam.aspect = W / H; cam.updateProjectionMatrix();
     };
-    size(); addEventListener("resize", size);
+    size(); addEventListener("resize", size); document.fonts.ready.then(size);
     const clock = new THREE.Clock();
     const tick = () => {
       raf = requestAnimationFrame(tick);

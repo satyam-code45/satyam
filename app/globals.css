@@ -350,3 +350,4 @@ a{color:inherit}
 /* small screens: the statement reads in place (no pin), the 3D stack stops taking its own tall row */
 @media (max-width:900px){.stmt-track{height:auto}.stmt-pin{position:static;height:auto;padding:72px 0 0}}
 @media (min-width:641px) and (max-width:900px){#gl{position:absolute}.hero-foot{margin-top:40px}}
+@media (max-width:640px){.name{font-size:25vw}#gl{position:absolute}.hero-foot{margin-top:36px}}
