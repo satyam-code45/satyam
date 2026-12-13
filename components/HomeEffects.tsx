@@ -32,11 +32,14 @@ export default function HomeEffects() {
       on(window, "keydown", enter); on(boot, "click", enter);
     }
 
-    /* statement: words light up as the paragraph crosses the screen */
-    const para = $("#stmt"), words = [...document.querySelectorAll("#stmt .w")];
+    /* statement: the track is taller than the screen, so the paragraph pins in full first,
+       then its words light over the middle 80% of the pinned scroll */
+    const track = $(".stmt-track"), words = [...document.querySelectorAll("#stmt .w")];
     const light = () => {
-      const r = para.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * 0.9 - r.top) / (r.height + innerHeight * 0.05)));
+      const r = track.getBoundingClientRect(), run = r.height - innerHeight;
+      // pinned (desktop): progress through the pinned scroll; unpinned (small screens): as the paragraph crosses the screen
+      const p = run > 0 ? Math.min(1, Math.max(0, (-r.top / run - 0.08) / 0.8))
+        : Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.1)));
       const n = reduce ? words.length : Math.round(p * words.length);
       words.forEach((w, i) => w.classList.toggle("on", i < n));
     };
