@@ -1,6 +1,7 @@
 import { resume } from "@/data/resume";
 import { experience } from "@/data/experience";
 import { profile } from "@/data/profile";
+import Reveal from "@/components/Reveal";
 
 export default function Resume() {
   const rows: { label: string; title: string; detail?: string; when?: string }[] = [
@@ -34,17 +35,21 @@ export default function Resume() {
           </dl>
         </div>
         <div className="certs-block">
-          <h3 className="certs-h">Certifications</h3>
+          <h3 className="certs-h reveal">Certifications</h3>
           <div className="certs">
             {resume.certificates.map((c) => (
-              <a key={c.pdf} className="cert" href={c.pdf} target="_blank" rel="noopener">
-                <img src={c.image} alt={`${c.title} certificate`} width={936} height={663} loading="lazy" />
+              <div key={c.pdf} className="cert reveal">
+                <a href={c.pdf} target="_blank" rel="noopener" aria-label={`Open the ${c.title} certificate`}>
+                  <img src={c.image} alt={`${c.title} certificate`} width={936} height={663} loading="lazy" />
+                </a>
                 <span className="cv-t"><h3>{c.title}</h3><span>{c.issued}</span></span>
-              </a>
+                {c.credly && <a className="cert-verify" href={c.credly} target="_blank" rel="noopener">Verify on Credly <span aria-hidden="true">↗</span></a>}
+              </div>
             ))}
           </div>
         </div>
       </div>
+      <Reveal />
     </section>
   );
 }

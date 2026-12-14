@@ -8,10 +8,10 @@ export const resume = {
   more: [
     { label: "Open source", title: "FlowiseAI", detail: "Merged a pull request improving dark-mode UI consistency." },
   ],
-  // shown as thumbnails that open the PDF; image = page 1 of the PDF (pdftoppm -r 80 -jpeg)
+  // shown as thumbnails that open the PDF; image = page 1 of the PDF (pdftoppm -r 80 -jpeg); credly = public badge page, shown as "Verify on Credly" when set
   certificates: [
-    { title: "ServiceNow Certified Application Developer (CAD)", issued: "Jun 2026", pdf: "/certificates/servicenow-cad.pdf", image: "/certificates/servicenow-cad.jpg" },
-    { title: "ServiceNow Certified System Administrator (CSA)", issued: "Jun 2026", pdf: "/certificates/servicenow-csa.pdf", image: "/certificates/servicenow-csa.jpg" },
+    { title: "ServiceNow Certified Application Developer (CAD)", issued: "Jun 2026", pdf: "/certificates/servicenow-cad.pdf", image: "/certificates/servicenow-cad.jpg", credly: "https://www.credly.com/badges/b8f4c583-51c3-4ac6-b304-d1aa8fec3a50/public_url" },
+    { title: "ServiceNow Certified System Administrator (CSA)", issued: "Jun 2026", pdf: "/certificates/servicenow-csa.pdf", image: "/certificates/servicenow-csa.jpg", credly: "https://www.credly.com/badges/6e593f92-48f0-4053-aaa2-9f0c00622fd9/public_url" },
   ],
   tools: ["Go", "gRPC", "Django", "PostgreSQL", "Redis", "GCP Pub/Sub", "Docker", "Next.js", "Flutter", "TypeScript"],
 };

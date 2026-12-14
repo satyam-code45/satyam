@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 
-/* project cards rise in as they enter: opacity 0, y 40 to rest, 80ms apart within a batch */
+/* project cards and anything marked .reveal rise in as they enter: opacity 0, y 40 to rest, 80ms apart within a batch */
 export default function Reveal() {
   useEffect(() => {
     let batch = 0, timer = 0;
@@ -13,7 +13,7 @@ export default function Reveal() {
       });
       clearTimeout(timer); timer = window.setTimeout(() => (batch = 0), 100);
     }, { rootMargin: "0px 0px -12% 0px" });
-    document.querySelectorAll(".pcard").forEach((c) => io.observe(c));
+    document.querySelectorAll(".pcard, .reveal").forEach((c) => io.observe(c));
     return () => io.disconnect();
   }, []);
   return null;
