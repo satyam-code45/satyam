@@ -5,9 +5,9 @@ export const profile = {
   available: "Open to SDE roles",
   location: "Based in India, working remote",
   links: {
-    GitHub: "https://github.com/satyam-code45",
-    LinkedIn: "https://linkedin.com/in/satyam-code45",
-    LeetCode: "https://leetcode.com/u/satyam-code45/",
+    GitHub: "https://github.com/satyam45-dev",
+    LinkedIn: "https://linkedin.com/in/satyam45-dev",
+    LeetCode: "https://leetcode.com/u/satyam45-dev/",
   } as Record<string, string>,
 
   /* intro screen, shown once per tab */

@@ -163,7 +163,7 @@ a{color:inherit}
 .exp{padding:clamp(72px,10vw,128px) 0}
 
 .shot{position:relative;display:block;border-radius:18px;overflow:hidden;background:#e9e2d4}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform 1.4s var(--ease)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 1.4s var(--ease)}
 .shot:hover img{transform:scale(1.04)}
 .acts{display:flex;align-items:center;gap:16px}
 .acts .src{background:none!important;color:inherit!important;padding:0!important;min-height:0!important;border-bottom:1px solid currentColor;border-radius:0!important}
