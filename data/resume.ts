@@ -6,8 +6,12 @@ export const resume = {
   meta: "PDF · 1 page · India",
   education: [{ title: "B.Tech, Computer Science and Engineering", detail: "IIIT Bhagalpur, CGPA 8.68.", when: "Graduating Jun 2027" }],
   more: [
-    { label: "Certified", title: "ServiceNow CAD and CSA", detail: "Certified Application Developer and Certified System Administrator." },
     { label: "Open source", title: "FlowiseAI", detail: "Merged a pull request improving dark-mode UI consistency." },
+  ],
+  // shown as thumbnails that open the PDF; image = page 1 of the PDF (pdftoppm -r 80 -jpeg)
+  certificates: [
+    { title: "ServiceNow Certified Application Developer (CAD)", issued: "Jun 2026", pdf: "/certificates/servicenow-cad.pdf", image: "/certificates/servicenow-cad.jpg" },
+    { title: "ServiceNow Certified System Administrator (CSA)", issued: "Jun 2026", pdf: "/certificates/servicenow-csa.pdf", image: "/certificates/servicenow-csa.jpg" },
   ],
   tools: ["Go", "gRPC", "Django", "PostgreSQL", "Redis", "GCP Pub/Sub", "Docker", "Next.js", "Flutter", "TypeScript"],
 };
