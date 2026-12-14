@@ -6,10 +6,10 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  { slug: "cortex", name: "Cortex", image: "/projects/cortex.jpg", focus: "right top", featured: true, stack: "Go · pgvector · River · Next.js",
+  { slug: "cortex", name: "Crossread", image: "/projects/cortex.jpg", focus: "right top", featured: true, stack: "Go · pgvector · River · Next.js",
     desc: "An agent that answers questions across Jira, Notion and Gmail with citations. One Go binary, one Postgres. Every write waits for a human.",
     tags: ["Agent loop", "RAG", "Evals"], stat: { n: "16", l: "tools, 7 gated behind approval" },
-    live: "https://cortex-seven-flax.vercel.app/", source: "https://github.com/satyam-code45/cortex" },
+    live: "https://cortex-seven-flax.vercel.app/", source: "https://github.com/satyam-code45/crossread" },
   { slug: "drawlet", name: "Drawlet", image: "/projects/drawlet.jpg", focus: "right top", featured: true, stack: "Next.js · WebSockets · Postgres · OpenAI",
     desc: "A shared whiteboard with an assistant that draws. Share a room code and sketch together live; ask for a system diagram and it lays one out for you to accept or tweak.",
     tags: ["Realtime", "Canvas engine", "AI diagrams"],
