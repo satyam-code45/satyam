@@ -16,7 +16,7 @@ export const profile = {
     sub: "SOFTWARE ENGINEER · GO · INDIA",
     lines: [
       ["grpc.service", "12 rpcs"], ["ignite.tests", "1,250 written"], ["security.findings", "0 open"],
-      ["cortex.agent", "16 tools"], ["projects.live", "7"], ["cgpa", "8.68"], ["mounting portfolio", "4 / 4"],
+      ["crossread.agent", "16 tools"], ["projects.live", "7"], ["cgpa", "8.68"], ["mounting portfolio", "4 / 4"],
     ] as [string, string][],
   },
 

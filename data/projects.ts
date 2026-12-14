@@ -6,7 +6,7 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  { slug: "cortex", name: "Crossread", image: "/projects/cortex.jpg", focus: "right top", featured: true, stack: "Go · pgvector · River · Next.js",
+  { slug: "crossread", name: "Crossread", image: "/projects/crossread.jpg", focus: "right top", featured: true, stack: "Go · pgvector · River · Next.js",
     desc: "An agent that answers questions across Jira, Notion and Gmail with citations. One Go binary, one Postgres. Every write waits for a human.",
     tags: ["Agent loop", "RAG", "Evals"], stat: { n: "16", l: "tools, 7 gated behind approval" },
     live: "https://crossread-app.vercel.app/", source: "https://github.com/satyam-code45/crossread" },
