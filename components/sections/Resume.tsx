@@ -30,19 +30,19 @@ export default function Resume() {
                 <dd><div className="cv-t"><h3>{r.title}</h3>{r.when && <span>{r.when}</span>}</div>{r.detail && <p>{r.detail}</p>}</dd>
               </div>
             ))}
-            <div className="cv-row">
-              <dt>Certified</dt>
-              <dd className="certs">
-                {resume.certificates.map((c) => (
-                  <a key={c.pdf} className="cert" href={c.pdf} target="_blank" rel="noopener">
-                    <img src={c.image} alt={`${c.title} certificate`} width={936} height={663} loading="lazy" />
-                    <span className="cv-t"><h3>{c.title}</h3><span>{c.issued}</span></span>
-                  </a>
-                ))}
-              </dd>
-            </div>
             <div className="cv-row"><dt>Tools</dt><dd><ul className="chips">{resume.tools.map((t) => <li key={t}>{t}</li>)}</ul></dd></div>
           </dl>
+        </div>
+        <div className="certs-block">
+          <h3 className="certs-h">Certifications</h3>
+          <div className="certs">
+            {resume.certificates.map((c) => (
+              <a key={c.pdf} className="cert" href={c.pdf} target="_blank" rel="noopener">
+                <img src={c.image} alt={`${c.title} certificate`} width={936} height={663} loading="lazy" />
+                <span className="cv-t"><h3>{c.title}</h3><span>{c.issued}</span></span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
