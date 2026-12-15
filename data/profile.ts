@@ -15,7 +15,7 @@ export const profile = {
     title: "SATYAM.SYS",
     sub: "SOFTWARE ENGINEER · GO · INDIA",
     lines: [
-      ["grpc.service", "12 rpcs"], ["ignite.tests", "1,250 written"], ["security.findings", "0 open"],
+      ["grpc.service", "12 rpcs"], ["content.service", "1,250 tests"], ["security.findings", "0 open"],
       ["crossread.agent", "16 tools"], ["projects.live", "7"], ["cgpa", "8.68"], ["mounting portfolio", "4 / 4"],
     ] as [string, string][],
   },
@@ -32,12 +32,8 @@ export const profile = {
   statement: {
     text: "Retries happen. Jobs fail at night. Things break when nobody is watching. I write the code that keeps them working.",
     hot: ["watching.", "working."], // words lit in amber
-    pills: [["Go", "services, Ignite"], ["gRPC", "12 RPCs"], ["Django REST", "marketplace"], ["Next.js", "web app"], ["Flutter", "mobile"], ["PostgreSQL", "pgvector"], ["GCP Pub/Sub", "Cloud Run"]] as [string, string][],
-    columns: [
-      ["What I do", "Backend services, AI tools and full-stack web apps, with the tests and design docs to go with them."],
-      ["Where", "Travafa since October 2025, remote from India. Final year at IIIT Bhagalpur, CGPA 8.68."],
-      ["What you get", "Code with tests that fail for the right reason, and design docs before the code."],
-    ] as [string, string][],
+    pills: [["Go", "services"], ["gRPC", "12 RPCs"], ["Django REST", "marketplace"], ["Next.js", "web app"], ["Flutter", "mobile"], ["PostgreSQL", "pgvector"], ["GCP Pub/Sub", "Cloud Run"]] as [string, string][],
+    stats: [["14", "months in production"], ["1,250+", "tests written"], ["07", "projects live"]] as [string, string][],
   },
 
   contact: {

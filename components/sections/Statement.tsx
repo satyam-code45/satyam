@@ -10,7 +10,7 @@ export default function Statement() {
       </div>
       <div className="wrap">
         <ul className="pills">{s.pills.map(([t, n]) => <li key={t}>{t} <small>{n}</small></li>)}</ul>
-        <div className="three">{s.columns.map(([h, p]) => <div key={h}><h3>{h}</h3><p>{p}</p></div>)}</div>
+        <dl className="stats">{s.stats.map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}</dl>
       </div>
     </section>
   );
