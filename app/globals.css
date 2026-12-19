@@ -395,3 +395,4 @@ a{color:inherit}
 .oss-when b{display:inline-block;margin-left:6px;color:var(--orange);font-weight:400;transition:transform .2s var(--ease)}
 .oss-list a:hover .oss-when b{transform:translate(2px,-2px)}
 @media (max-width:760px){.oss-list a{grid-template-columns:1fr auto;gap:6px 12px}.oss-title{grid-column:1/-1;font-size:16px}.oss-when{grid-column:1/-1}}
+@media (max-width:400px){.nav-in{padding-left:16px;gap:6px}.nav .pill-btn{margin-left:0;padding-left:14px;gap:6px}.nav .menu summary{padding:9px 8px}}
