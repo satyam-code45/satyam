@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { profile } from "@/data/profile";
 import { gmail } from "@/lib/mail";
 
-const LINKS = [["experience", "Experience"], ["projects", "Projects"], ["resume", "Résumé"], ["contact", "Contact"]];
+const LINKS = [["experience", "Experience"], ["projects", "Projects"], ["open-source", "Open source"], ["resume", "Résumé"], ["contact", "Contact"]];
 
 /* floating pill, always on top; marks the section on screen */
 const PAGES: Record<string, string> = { projects: "/projects", experience: "/experience" };

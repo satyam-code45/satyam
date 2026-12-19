@@ -6,6 +6,7 @@ import Hero from "@/components/sections/Hero";
 import Statement from "@/components/sections/Statement";
 import Experience from "@/components/sections/Experience";
 import Projects from "@/components/sections/Projects";
+import OpenSource from "@/components/sections/OpenSource";
 import Resume from "@/components/sections/Resume";
 import Contact from "@/components/sections/Contact";
 
@@ -20,6 +21,7 @@ export default function Home() {
         <Statement />
         <Experience />
         <Projects />
+        <OpenSource />
         <Resume />
         <Contact />
       </main>
