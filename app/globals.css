@@ -375,7 +375,7 @@ a{color:inherit}
 .hero-links svg{width:15px;height:15px;fill:currentColor}
 .hero-links span{color:var(--orange)}
 .hero-links a:hover,.hero-links a:focus-visible{border-color:var(--orange);color:var(--orange)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:72px 0 0;border-top:1px solid var(--line)}
+dl.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:72px 0 0;border-top:1px solid var(--line)}
 .stats div{padding:28px 32px 0 0}
 .stats div+div{padding-left:32px;border-left:1px solid var(--line)}
 .stats dt{font:300 clamp(48px,6vw,88px)/1 var(--body);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
@@ -396,3 +396,4 @@ a{color:inherit}
 .oss-list a:hover .oss-when b{transform:translate(2px,-2px)}
 @media (max-width:760px){.oss-list a{grid-template-columns:1fr auto;gap:6px 12px}.oss-title{grid-column:1/-1;font-size:16px}.oss-when{grid-column:1/-1}}
 @media (max-width:400px){.nav-in{padding-left:16px;gap:6px}.nav .pill-btn{margin-left:0;padding-left:14px;gap:6px}.nav .menu summary{padding:9px 8px}}
+.oss-page{background:var(--cream);min-height:100svh}.oss-page .oss{padding-top:clamp(96px,10vw,140px)}

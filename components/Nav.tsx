@@ -7,7 +7,7 @@ import { gmail } from "@/lib/mail";
 const LINKS = [["experience", "Experience"], ["projects", "Projects"], ["open-source", "Open source"], ["resume", "Résumé"], ["contact", "Contact"]];
 
 /* floating pill, always on top; marks the section on screen */
-const PAGES: Record<string, string> = { projects: "/projects", experience: "/experience" };
+const PAGES: Record<string, string> = { projects: "/projects", experience: "/experience", "open-source": "/open-source" };
 
 export default function Nav({ home = "", here = "projects" }: { home?: string; here?: string }) {
   const [active, setActive] = useState(home ? here : "");
